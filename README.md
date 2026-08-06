@@ -1,6 +1,6 @@
-﻿# 🧠 Human Authenticity Analyzer
+# 🧠 Human Authenticity Analyzer
 
-> **LuxFace Analytics** — A real-time facial intelligence platform that analyzes emotion, age & gender, deepfake authenticity, and skin health — all in one unified system.
+> **FACEO** — A real-time facial intelligence platform that analyzes emotion, age & gender, deepfake authenticity, and skin health — all in one unified system.
 
 ---
 
@@ -291,4 +291,4 @@ This project is intended for academic and research use. Refer to your team's agr
 
 ---
 
-*Built with ❤️ by the LuxFace Analytics team.*
+*Built with ❤️ by the FACEO team.*
