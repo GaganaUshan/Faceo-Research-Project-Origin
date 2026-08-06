@@ -1,4 +1,4 @@
-﻿# 🧠 Human Authenticity Analyzer
+# 🧠 Human Authenticity Analyzer
 
 > **LuxFace Analytics** — A real-time facial intelligence platform that analyzes emotion, age & gender, deepfake authenticity, and skin health — all in one unified system.
 
@@ -147,6 +147,110 @@ This will open separate terminal windows for:
 | Frontend | Next.js dev server | `3000` |
 
 Once running, open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## 🖥️ Running Services Individually (Manual Terminal)
+
+If you prefer to run each service in its own terminal window (recommended for development/debugging), follow the steps below.
+
+> **First, activate the virtual environment in every backend terminal:**
+>
+> ```cmd
+> cd backend
+>
+> # Windows CMD
+> venv\Scripts\activate.bat
+>
+> # PowerShell
+> venv\Scripts\Activate.ps1
+> ```
+
+---
+
+### Terminal 1 — Main API (Skin Analysis) · Port 8000
+
+```cmd
+cd backend
+venv\Scripts\activate.bat
+python api/main.py
+```
+
+✅ Ready when you see: `Uvicorn running on http://0.0.0.0:8000`
+
+---
+
+### Terminal 2 — Age & Gender Service · Port 8001
+
+```cmd
+cd backend
+venv\Scripts\activate.bat
+python age-gender-service/main.py
+```
+
+✅ Ready when you see: `Uvicorn running on http://0.0.0.0:8001`
+
+---
+
+### Terminal 3 — Emotion Service · Port 8002
+
+```cmd
+cd backend
+venv\Scripts\activate.bat
+python emotion-service/main.py
+```
+
+✅ Ready when you see: `Uvicorn running on http://0.0.0.0:8002`
+
+---
+
+### Terminal 4 — Bruise & Marks Detection Service · Port 8003
+
+```cmd
+cd backend
+venv\Scripts\activate.bat
+python bruise-detection-service/main.py
+```
+
+✅ Ready when you see: `Uvicorn running on http://0.0.0.0:8003`
+
+---
+
+### Terminal 5 — Deepfake Detection Service · Port 8004
+
+```cmd
+cd backend
+venv\Scripts\activate.bat
+python deepfake-service/main.py
+```
+
+✅ Ready when you see: `Uvicorn running on http://0.0.0.0:8004`
+
+---
+
+### Terminal 6 — Frontend (Next.js Dev Server) · Port 3000
+
+```cmd
+cd frontend
+npm run dev
+```
+
+✅ Ready when you see: `Local: http://localhost:3000`
+
+---
+
+### Quick Reference — All Services at a Glance
+
+| Terminal | Command | Port | Health Check |
+|---|---|---|---|
+| 1 | `python api/main.py` | `8000` | http://localhost:8000/docs |
+| 2 | `python age-gender-service/main.py` | `8001` | http://localhost:8001/docs |
+| 3 | `python emotion-service/main.py` | `8002` | http://localhost:8002/docs |
+| 4 | `python bruise-detection-service/main.py` | `8003` | http://localhost:8003/docs |
+| 5 | `python deepfake-service/main.py` | `8004` | http://localhost:8004/docs |
+| 6 | `npm run dev` (in `frontend/`) | `3000` | http://localhost:3000 |
+
+> **Tip:** Each FastAPI service has an auto-generated interactive API docs page at `/docs`. Open it in your browser to test endpoints directly without the frontend.
 
 ---
 
