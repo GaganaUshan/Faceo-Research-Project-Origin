@@ -1,4 +1,4 @@
-# 🧠 Human Authenticity Analyzer
+﻿# 🧠 Human Authenticity Analyzer
 
 > **LuxFace Analytics** — A real-time facial intelligence platform that analyzes emotion, age & gender, deepfake authenticity, and skin health — all in one unified system.
 
@@ -16,9 +16,9 @@
 | Module | Description |
 |---|---|
 | 😄 **Emotion Detection** | Real-time 7-class emotion recognition (Happy, Sad, Angry, Fear, Disgust, Surprise, Neutral) |
-| 👤 **Age & Gender** | Lightweight age regression and gender classification from webcam or uploaded image |
+| 👤 **Age & Gender** | Age regression and gender classification from webcam or uploaded image |
 | 🔍 **Deepfake Detection** | Authenticity analysis using ELA (Error Level Analysis) + FFT frequency-domain spectral checks |
-| 🩺 **Skin Analysis** | Skin tone classification (HSV color space) and blemish/clearness detection (Laplacian variance) |
+| 🩺 **Skin Analysis** | Skin tone classification (HSV) and blemish/clearness detection (Laplacian variance) |
 | 🩹 **Bruise/Marks Detection** | Bounding-box detection of bruises, scars, and marks (OpenCV-based, YOLO-ready stub) |
 
 ---
@@ -26,19 +26,19 @@
 ## 🏗️ Architecture Overview
 
 ```
-Browser (face-api.js TF.js)
+Browser (face-api.js — TensorFlow.js)
   │
-  ├── Client-side face gate  ─── loads weights from /frontend/public/models
+  ├── Client-side face gate ──── loads weights from /frontend/public/models
   │
-  └── ApiClient.ts (fetch) ──── HTTP POST multipart/form-data
+  └── ApiClient.ts (fetch) ───── HTTP POST multipart/form-data
         ├── → localhost:8000  (Main API — Skin Analysis)
-        ├── → localhost:8001  (Age & Gender — DeepFace/FairFace)
-        ├── → localhost:8002  (Emotion — DeepFace/FER2013)
-        ├── → localhost:8003  (Bruise/Marks — OpenCV)
+        ├── → localhost:8001  (Age & Gender — DeepFace / FairFace)
+        ├── → localhost:8002  (Emotion — DeepFace / FER2013)
+        ├── → localhost:8003  (Bruise & Marks — OpenCV)
         └── → localhost:8004  (Deepfake — ELA + FFT)
 ```
 
-For the full architecture diagram and data-flow documentation, see [`architecture.md`](./architecture.md).
+See [`architecture.md`](./architecture.md) for the full system diagram and data-flow documentation.
 
 ---
 
@@ -48,32 +48,26 @@ For the full architecture diagram and data-flow documentation, see [`architectur
 human-authenticity-analyzer/
 ├── backend/
 │   ├── api/                        # Main API gateway (port 8000) — skin analysis
-│   ├── age-gender-service/         # Age & Gender microservice (port 8001)
-│   ├── emotion-service/            # Emotion microservice (port 8002)
-│   ├── bruise-detection-service/   # Bruise/Marks microservice (port 8003)
-│   ├── deepfake-service/           # Deepfake microservice (port 8004)
-│   └── venv/                       # Python virtual environment (not committed)
+│   ├── age-gender-service/         # Age & Gender microservice   (port 8001)
+│   ├── emotion-service/            # Emotion microservice        (port 8002)
+│   ├── bruise-detection-service/   # Bruise/Marks microservice   (port 8003)
+│   ├── deepfake-service/           # Deepfake microservice       (port 8004)
+│   └── venv/                       # Python virtual environment  (not committed)
 ├── frontend/
-│   ├── src/                        # Next.js app source (App Router)
-│   ├── public/models/              # face-api.js TF.js model weights (static assets)
+│   ├── src/                        # Next.js App Router source
+│   ├── public/models/              # face-api.js TF.js model weights
 │   └── package.json
-├── modules/                        # Standalone research/notebook modules per domain
-│   ├── age-gender-detection/
-│   ├── deepfake-detection/
-│   ├── emotion-detection/
-│   └── skin-analysis/
+├── modules/                        # Research/notebook modules per domain
 ├── docs/
 │   └── Architecture.pdf
-├── architecture.md                 # Full system architecture & tech stack
-├── components_models_datasets.txt  # Model & dataset reference per component
-├── run.bat                         # One-click launcher (Windows CMD)
-├── run.ps1                         # One-click launcher (PowerShell)
+├── architecture.md
+├── components_models_datasets.txt
 └── README.md
 ```
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Getting Started
 
 ### Prerequisites
 
@@ -83,83 +77,56 @@ human-authenticity-analyzer/
 | Node.js | ≥ 18.x |
 | npm | ≥ 9.x |
 
-### 1. Clone the Repository
+---
 
-```bash
-git clone https://github.com/<your-username>/human-authenticity-analyzer.git
-cd human-authenticity-analyzer
+### Step 1 — Clone the Repository
+
+```powershell
+git clone https://github.com/GaganaUshan/Faceo-Research-Project-Origin.git
+cd Faceo-Research-Project-Origin
 ```
 
-### 2. Set Up the Python Backend (Virtual Environment)
+---
 
-```bash
+### Step 2 — Set Up the Python Virtual Environment
+
+```powershell
 cd backend
 python -m venv venv
-
-# Activate (Windows CMD)
-venv\Scripts\activate.bat
-
-# Activate (PowerShell)
-venv\Scripts\Activate.ps1
+.\venv\Scripts\Activate.ps1
 ```
 
-Install dependencies for each microservice:
+Install dependencies for all backend services:
 
-```bash
+```powershell
 pip install -r age-gender-service/requirements.txt
 pip install -r emotion-service/requirements.txt
 pip install -r bruise-detection-service/requirements.txt
 pip install -r deepfake-service/requirements.txt
 ```
 
-> **Note:** Each microservice has its own `requirements.txt`. The core packages are `fastapi`, `uvicorn`, `deepface`, `tf-keras`, `opencv-python-headless`, and `numpy`.
+---
 
-### 3. Set Up the Frontend
+### Step 3 — Install Frontend Dependencies
 
-```bash
+Open a new terminal:
+
+```powershell
 cd frontend
 npm install
 ```
 
-### 4. Launch All Services
+---
 
-**Windows (CMD — recommended):**
+## 🖥️ Running the Project
 
-```bat
-run.bat
-```
-
-**Windows (PowerShell):**
-
-```powershell
-.\run.ps1
-```
-
-This will open separate terminal windows for:
-
-| Window | Service | Port |
-|---|---|---|
-| Main API | FastAPI skin analysis gateway | `8000` |
-| Age & Gender | FastAPI microservice | `8001` |
-| Emotion | FastAPI microservice | `8002` |
-| Bruise/Marks | FastAPI microservice | `8003` |
-| Deepfake | FastAPI microservice | `8004` |
-| Frontend | Next.js dev server | `3000` |
-
-Once running, open [http://localhost:3000](http://localhost:3000) in your browser.
+Open **6 separate terminal windows** and run one command in each.
+Replace `<PROJECT_ROOT>` with the full path to your cloned folder.
 
 ---
 
-## 🖥️ Running Services Individually (Manual Terminal)
-
-Open **6 separate PowerShell terminals** from the project root and run one command per terminal. Each command activates the virtual environment and starts the service in a single line.
-
-> **Replace** `<PROJECT_ROOT>` with the full path where you cloned the repo.
-> Example: `C:\Users\DELL\Documents\human-authenticity-analyzer`
-
----
-
-### Terminal 1 — Main API (Skin Analysis) · Port 8000
+### Terminal 1 — Main API · Port `8000`
+> Skin Analysis
 
 ```powershell
 cd <PROJECT_ROOT>\backend; .\venv\Scripts\Activate.ps1; python api/main.py
@@ -167,7 +134,7 @@ cd <PROJECT_ROOT>\backend; .\venv\Scripts\Activate.ps1; python api/main.py
 
 ---
 
-### Terminal 2 — Age & Gender Service · Port 8001
+### Terminal 2 — Age & Gender Service · Port `8001`
 
 ```powershell
 cd <PROJECT_ROOT>\backend; .\venv\Scripts\Activate.ps1; python age-gender-service/main.py
@@ -175,7 +142,7 @@ cd <PROJECT_ROOT>\backend; .\venv\Scripts\Activate.ps1; python age-gender-servic
 
 ---
 
-### Terminal 3 — Emotion Service · Port 8002
+### Terminal 3 — Emotion Service · Port `8002`
 
 ```powershell
 cd <PROJECT_ROOT>\backend; .\venv\Scripts\Activate.ps1; python emotion-service/main.py
@@ -183,7 +150,7 @@ cd <PROJECT_ROOT>\backend; .\venv\Scripts\Activate.ps1; python emotion-service/m
 
 ---
 
-### Terminal 4 — Bruise & Marks Detection Service · Port 8003
+### Terminal 4 — Bruise & Marks Service · Port `8003`
 
 ```powershell
 cd <PROJECT_ROOT>\backend; .\venv\Scripts\Activate.ps1; python bruise-detection-service/main.py
@@ -191,7 +158,7 @@ cd <PROJECT_ROOT>\backend; .\venv\Scripts\Activate.ps1; python bruise-detection-
 
 ---
 
-### Terminal 5 — Deepfake Detection Service · Port 8004
+### Terminal 5 — Deepfake Detection Service · Port `8004`
 
 ```powershell
 cd <PROJECT_ROOT>\backend; .\venv\Scripts\Activate.ps1; python deepfake-service/main.py
@@ -199,7 +166,7 @@ cd <PROJECT_ROOT>\backend; .\venv\Scripts\Activate.ps1; python deepfake-service/
 
 ---
 
-### Terminal 6 — Frontend (Next.js Dev Server) · Port 3000
+### Terminal 6 — Frontend · Port `3000`
 
 ```powershell
 cd <PROJECT_ROOT>\frontend; npm run dev
@@ -207,19 +174,21 @@ cd <PROJECT_ROOT>\frontend; npm run dev
 
 ---
 
-### ✅ How to know each service is ready
+### ✅ Service Status Reference
 
-| Terminal | Service | Port | Ready when you see |
+| # | Service | Port | Ready When You See |
 |---|---|---|---|
-| 1 | Main API | `8000` | `Uvicorn running on http://0.0.0.0:8000` |
+| 1 | Main API (Skin Analysis) | `8000` | `Uvicorn running on http://0.0.0.0:8000` |
 | 2 | Age & Gender | `8001` | `Uvicorn running on http://0.0.0.0:8001` |
 | 3 | Emotion | `8002` | `Uvicorn running on http://0.0.0.0:8002` |
 | 4 | Bruise & Marks | `8003` | `Uvicorn running on http://0.0.0.0:8003` |
 | 5 | Deepfake | `8004` | `Uvicorn running on http://0.0.0.0:8004` |
 | 6 | Frontend | `3000` | `Local: http://localhost:3000` |
 
-> **Tip:** Each FastAPI service exposes an interactive API playground at `/docs`.
-> e.g. http://localhost:8001/docs — use it to test endpoints directly without the frontend.
+Once all 6 services are running, open **[http://localhost:3000](http://localhost:3000)** in your browser.
+
+> **Tip:** Every FastAPI service has an interactive API docs page at `/docs`
+> e.g. [http://localhost:8001/docs](http://localhost:8001/docs) — test any endpoint directly without the frontend.
 
 ---
 
@@ -276,24 +245,24 @@ cd <PROJECT_ROOT>\frontend; npm run dev
 
 ## 🔑 Key Architecture Patterns
 
-### Dual-Layer Face Detection
-- **Client-side gate** (face-api.js): Validates a human face *before* making any API call — prevents wasted requests.
-- **Server-side inference** (DeepFace / OpenCV): Heavy ML runs on the backend for high accuracy.
+**Dual-Layer Face Detection**
+- Client-side gate (face-api.js) validates a face *before* any API call — eliminates wasted requests.
+- Server-side inference (DeepFace / OpenCV) handles the heavy ML for high accuracy.
 
-### Graceful Fallback
-If `DeepFace` fails to import (e.g., missing GPU), every service falls back to a **seeded NumPy heuristic** — the UI never crashes.
+**Graceful Fallback**
+- If DeepFace fails to import, every service falls back to a seeded NumPy heuristic — the UI never crashes.
 
-### Session-based Result Transfer
-Results are stored in `sessionStorage` post-analysis. The `/results/<module>` page reads from it, decoupling analysis from display.
+**Session-based Result Transfer**
+- Results are stored in `sessionStorage` post-analysis. The `/results/<module>` page reads from it, decoupling analysis from display.
 
-### Microservice Independence
-Each analysis module is a **fully independent FastAPI service** on its own port with its own `requirements.txt`. Start/stop any service without affecting others.
+**Microservice Independence**
+- Each service is fully independent with its own port and `requirements.txt`. Start or stop any one without affecting others.
 
 ---
 
 ## 👥 Team Collaboration Guide
 
-> This repository is maintained as the **source of truth**. Here is the recommended workflow for the team:
+This repository is the **source of truth**. Recommended team workflow:
 
 ```
 [This Repo — Source of Truth]
@@ -307,12 +276,12 @@ Each analysis module is a **fully independent FastAPI service** on its own port 
         └── fix/age-regression-bias     (Member D)
 ```
 
-1. **Team Lead** clones/forks this repo and pushes to their own GitHub repo.
+1. **Team Lead** clones this repo and pushes it to their own GitHub repo.
 2. **Each team member** clones the lead's repo and creates a feature branch per module.
-3. Members open **Pull Requests** into the lead's `main` branch for review.
-4. Once stable, the lead may optionally back-port improvements here as a reference update.
+3. Members open **Pull Requests** into the lead's `main` for review.
+4. Stable improvements may be back-ported here as a reference update.
 
-> **Important:** Do **not** commit `backend/venv/`, `frontend/node_modules/`, `frontend/.next/`, or any model weight files downloaded at runtime. These are gitignored.
+> **Do not commit** `backend/venv/`, `frontend/node_modules/`, `frontend/.next/`, or any runtime-downloaded model files — these are gitignored.
 
 ---
 
@@ -322,4 +291,4 @@ This project is intended for academic and research use. Refer to your team's agr
 
 ---
 
-*Built with love by the LuxFace Analytics team.*
+*Built with ❤️ by the LuxFace Analytics team.*
