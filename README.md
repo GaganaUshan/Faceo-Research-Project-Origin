@@ -152,105 +152,74 @@ Once running, open [http://localhost:3000](http://localhost:3000) in your browse
 
 ## 🖥️ Running Services Individually (Manual Terminal)
 
-If you prefer to run each service in its own terminal window (recommended for development/debugging), follow the steps below.
+Open **6 separate PowerShell terminals** from the project root and run one command per terminal. Each command activates the virtual environment and starts the service in a single line.
 
-> **First, activate the virtual environment in every backend terminal:**
->
-> ```cmd
-> cd backend
->
-> # Windows CMD
-> venv\Scripts\activate.bat
->
-> # PowerShell
-> venv\Scripts\Activate.ps1
-> ```
+> **Replace** `<PROJECT_ROOT>` with the full path where you cloned the repo.
+> Example: `C:\Users\DELL\Documents\human-authenticity-analyzer`
 
 ---
 
 ### Terminal 1 — Main API (Skin Analysis) · Port 8000
 
-```cmd
-cd backend
-venv\Scripts\activate.bat
-python api/main.py
+```powershell
+cd <PROJECT_ROOT>\backend; .\venv\Scripts\Activate.ps1; python api/main.py
 ```
-
-✅ Ready when you see: `Uvicorn running on http://0.0.0.0:8000`
 
 ---
 
 ### Terminal 2 — Age & Gender Service · Port 8001
 
-```cmd
-cd backend
-venv\Scripts\activate.bat
-python age-gender-service/main.py
+```powershell
+cd <PROJECT_ROOT>\backend; .\venv\Scripts\Activate.ps1; python age-gender-service/main.py
 ```
-
-✅ Ready when you see: `Uvicorn running on http://0.0.0.0:8001`
 
 ---
 
 ### Terminal 3 — Emotion Service · Port 8002
 
-```cmd
-cd backend
-venv\Scripts\activate.bat
-python emotion-service/main.py
+```powershell
+cd <PROJECT_ROOT>\backend; .\venv\Scripts\Activate.ps1; python emotion-service/main.py
 ```
-
-✅ Ready when you see: `Uvicorn running on http://0.0.0.0:8002`
 
 ---
 
 ### Terminal 4 — Bruise & Marks Detection Service · Port 8003
 
-```cmd
-cd backend
-venv\Scripts\activate.bat
-python bruise-detection-service/main.py
+```powershell
+cd <PROJECT_ROOT>\backend; .\venv\Scripts\Activate.ps1; python bruise-detection-service/main.py
 ```
-
-✅ Ready when you see: `Uvicorn running on http://0.0.0.0:8003`
 
 ---
 
 ### Terminal 5 — Deepfake Detection Service · Port 8004
 
-```cmd
-cd backend
-venv\Scripts\activate.bat
-python deepfake-service/main.py
+```powershell
+cd <PROJECT_ROOT>\backend; .\venv\Scripts\Activate.ps1; python deepfake-service/main.py
 ```
-
-✅ Ready when you see: `Uvicorn running on http://0.0.0.0:8004`
 
 ---
 
 ### Terminal 6 — Frontend (Next.js Dev Server) · Port 3000
 
-```cmd
-cd frontend
-npm run dev
+```powershell
+cd <PROJECT_ROOT>\frontend; npm run dev
 ```
-
-✅ Ready when you see: `Local: http://localhost:3000`
 
 ---
 
-### Quick Reference — All Services at a Glance
+### ✅ How to know each service is ready
 
-| Terminal | Command | Port | Health Check |
+| Terminal | Service | Port | Ready when you see |
 |---|---|---|---|
-| 1 | `python api/main.py` | `8000` | http://localhost:8000/docs |
-| 2 | `python age-gender-service/main.py` | `8001` | http://localhost:8001/docs |
-| 3 | `python emotion-service/main.py` | `8002` | http://localhost:8002/docs |
-| 4 | `python bruise-detection-service/main.py` | `8003` | http://localhost:8003/docs |
-| 5 | `python deepfake-service/main.py` | `8004` | http://localhost:8004/docs |
-| 6 | `npm run dev` (in `frontend/`) | `3000` | http://localhost:3000 |
+| 1 | Main API | `8000` | `Uvicorn running on http://0.0.0.0:8000` |
+| 2 | Age & Gender | `8001` | `Uvicorn running on http://0.0.0.0:8001` |
+| 3 | Emotion | `8002` | `Uvicorn running on http://0.0.0.0:8002` |
+| 4 | Bruise & Marks | `8003` | `Uvicorn running on http://0.0.0.0:8003` |
+| 5 | Deepfake | `8004` | `Uvicorn running on http://0.0.0.0:8004` |
+| 6 | Frontend | `3000` | `Local: http://localhost:3000` |
 
-> **Tip:** Each FastAPI service has an auto-generated interactive API docs page at `/docs`. Open it in your browser to test endpoints directly without the frontend.
+> **Tip:** Each FastAPI service exposes an interactive API playground at `/docs`.
+> e.g. http://localhost:8001/docs — use it to test endpoints directly without the frontend.
 
 ---
 
